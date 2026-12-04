@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FindIt - Lost and Found</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container">
+        <h1>FindIt — Lost & Found Hub</h1>
+        <p>Sistem pencatatan, pelacakan, dan pengelolaan barang hilang</p>
+      </div>
+    </header>
+
+    <main class="container layout-grid">
+      <!-- Panel Form Input -->
+      <section class="card form-section">
+        <h2 id="form-title">Buat Laporan Baru</h2>
+
+        <div
+          id="status-banner"
+          class="status-banner hidden"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <form id="lost-found-form" novalidate>
+          <input type="hidden" id="edit-id" value="" />
+
+          <div class="form-group">
+            <label for="item-name">Nama Barang & Ciri Khusus *</label>
+            <input
+              type="text"
+              id="item-name"
+              name="itemName"
+              placeholder="Contoh: Tumbler Hitam Stiker Kucing"
+              required
+            />
+            <small class="error-msg" id="error-item-name"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="report-type">Jenis Laporan *</label>
+              <select id="report-type" name="reportType" required>
+                <option value="">-- Pilih Jenis --</option>
+                <option value="Hilang">Barang Hilang</option>
+                <option value="Ditemukan">Barang Ditemukan</option>
+              </select>
+              <small class="error-msg" id="error-report-type"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="category">Kategori Barang *</label>
+              <select id="category" name="category" required>
+                <option value="">-- Pilih Kategori --</option>
+                <option value="Elektronik">Elektronik & Gadget</option>
+                <option value="Dokumen & Kartu">Dokumen & Kartu</option>
+                <option value="Tas & Dompet">Tas & Dompet</option>
+                <option value="Aksesoris Pribadi">
+                  Aksesoris & Botol Minum
+                </option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+              <small class="error-msg" id="error-category"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="location">Lokasi Terakhir / Ditemukan *</label>
+            <input
+              type="text"
+              id="location"
+              name="location"
+              placeholder="Contoh: Gedung Anggrek Lt. 4 Ruang 402"
+              required
+            />
+            <small class="error-msg" id="error-location"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="item-count">Jumlah Barang (Unit) *</label>
+              <input
+                type="number"
+                id="item-count"
+                name="itemCount"
+                min="1"
+                max="50"
+                placeholder="1"
+                required
+              />
+              <small class="error-msg" id="error-item-count"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="claim-status">Status Penanganan *</label>
+              <select id="claim-status" name="claimStatus" required>
+                <option value="Belum Kembali">Belum Kembali</option>
+                <option value="Sudah Dikembalikan">Sudah Dikembalikan</option>
+              </select>
+              <small class="error-msg" id="error-claim-status"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reporter-email">Email Kontak Pelapor / Penemu *</label>
+            <input
+              type="email"
+              id="reporter-email"
+              name="reporterEmail"
+              placeholder="nama@email.com"
+              required
+            />
+            <small class="error-msg" id="error-reporter-email"></small>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="simulate-error" />
+            <label for="simulate-error"></label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">
+              Simpan Laporan
+            </button>
+            <button
+              type="button"
+              id="cancel-edit-btn"
+              class="btn btn-secondary hidden"
+            >
+              Batal Edit
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Panel Daftar Data & Filter -->
+      <section class="card list-section">
+        <div class="list-header">
+          <div>
+            <h2>Daftar Barang Hilang & Temuan</h2>
+            <p class="stats-text">
+              Total Laporan: <strong id="total-reports">0</strong> | Belum
+              Kembali: <strong id="unclaimed-count">0</strong> | Total Unit:
+              <strong id="total-units">0</strong>
+            </p>
+          </div>
+
+          <div class="filter-controls">
+            <input
+              type="text"
+              id="search-keyword"
+              placeholder="Cari barang atau lokasi..."
+              aria-label="Cari barang atau lokasi"
+            />
+            <select
+              id="filter-type"
+              aria-label="Filter berdasarkan jenis laporan"
+            >
+              <option value="ALL">Semua Laporan</option>
+              <option value="Hilang">Barang Hilang</option>
+              <option value="Ditemukan">Barang Ditemukan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Barang & Kategori</th>
+                <th>Jenis</th>
+                <th>Lokasi</th>
+                <th>Unit</th>
+                <th>Status</th>
+                <th>Kontak PIC</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="report-table-body"></tbody>
+          </table>
+        </div>
+
+        <p id="empty-state" class="empty-state hidden">
+          Belum ada laporan barang yang sesuai dengan kriteria pencarian.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

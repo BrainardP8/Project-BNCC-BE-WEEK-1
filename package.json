@@ -1,0 +1,21 @@
+{
+  "name": "tpm_be_miniproject1_komanggde_1",
+  "version": "1.0.0",
+  "description": "Mini Project 1 - Back End",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BrainardP8/Project-BNCC-BE-WEEK-1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/BrainardP8/Project-BNCC-BE-WEEK-1/issues"
+  },
+  "homepage": "https://github.com/BrainardP8/Project-BNCC-BE-WEEK-1#readme"
+}
