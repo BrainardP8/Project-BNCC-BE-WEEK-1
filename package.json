@@ -4,6 +4,7 @@
   "description": "Mini Project 1 - Back End",
   "main": "index.js",
   "scripts": {
+    "api-service": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -17,5 +18,8 @@
   "bugs": {
     "url": "https://github.com/BrainardP8/Project-BNCC-BE-WEEK-1/issues"
   },
-  "homepage": "https://github.com/BrainardP8/Project-BNCC-BE-WEEK-1#readme"
+  "homepage": "https://github.com/BrainardP8/Project-BNCC-BE-WEEK-1#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
 }
