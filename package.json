@@ -1,25 +1,22 @@
-{
+﻿{
   "name": "tpm_be_miniproject1_komanggde_1",
   "version": "1.0.0",
-  "description": "Mini Project 1 - Back End",
-  "main": "index.js",
+  "description": "FindIt - Aplikasi Lost & Found sederhana berbasis HTML dan Vanilla JavaScript (ES Modules).",
+  "private": true,
   "scripts": {
-    "api-service": "node index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "npx serve .",
+    "dev": "npx serve ."
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/BrainardP8/Project-BNCC-BE-WEEK-1.git"
   },
-  "keywords": [],
+  "keywords": ["lost-and-found", "vanilla-js", "es-modules", "dom"],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/BrainardP8/Project-BNCC-BE-WEEK-1/issues"
   },
-  "homepage": "https://github.com/BrainardP8/Project-BNCC-BE-WEEK-1#readme",
-  "dependencies": {
-    "express": "^5.3.0"
-  }
+  "homepage": "https://github.com/BrainardP8/Project-BNCC-BE-WEEK-1#readme"
 }

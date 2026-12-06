@@ -1,16 +1,20 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FindIt - Lost and Found</title>
+    <title>FindIt - Lost and Found Hub</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <header class="app-header">
       <div class="container">
-        <h1>FindIt — Lost & Found Hub</h1>
-        <p>Sistem pencatatan, pelacakan, dan pengelolaan barang hilang</p>
+        <p class="eyebrow">Kampus Aman &amp; Tertib</p>
+        <h1>FindIt - Lost &amp; Found Hub</h1>
+        <p>
+          Sistem pencatatan, pelacakan, dan pengelolaan barang hilang/temuan
+          secara cepat dan rapi.
+        </p>
       </div>
     </header>
 
@@ -30,7 +34,7 @@
           <input type="hidden" id="edit-id" value="" />
 
           <div class="form-group">
-            <label for="item-name">Nama Barang & Ciri Khusus *</label>
+            <label for="item-name">Nama Barang &amp; Ciri Khusus *</label>
             <input
               type="text"
               id="item-name"
@@ -56,11 +60,11 @@
               <label for="category">Kategori Barang *</label>
               <select id="category" name="category" required>
                 <option value="">-- Pilih Kategori --</option>
-                <option value="Elektronik">Elektronik & Gadget</option>
-                <option value="Dokumen & Kartu">Dokumen & Kartu</option>
-                <option value="Tas & Dompet">Tas & Dompet</option>
+                <option value="Elektronik">Elektronik &amp; Gadget</option>
+                <option value="Dokumen &amp; Kartu">Dokumen &amp; Kartu</option>
+                <option value="Tas &amp; Dompet">Tas &amp; Dompet</option>
                 <option value="Aksesoris Pribadi">
-                  Aksesoris & Botol Minum
+                  Aksesoris &amp; Botol Minum
                 </option>
                 <option value="Lainnya">Lainnya</option>
               </select>
@@ -78,6 +82,12 @@
               required
             />
             <small class="error-msg" id="error-location"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="event-date">Tanggal Kejadian *</label>
+            <input type="date" id="event-date" name="eventDate" required />
+            <small class="error-msg" id="error-event-date"></small>
           </div>
 
           <div class="form-row">
@@ -117,6 +127,31 @@
             <small class="error-msg" id="error-reporter-email"></small>
           </div>
 
+          <div class="form-group">
+            <label for="notes">Catatan Tambahan (opsional)</label>
+            <input
+              type="text"
+              id="notes"
+              name="notes"
+              placeholder="Contoh: Ada inisial nama di bagian dalam"
+              maxlength="80"
+            />
+            <small class="error-msg" id="error-notes"></small>
+          </div>
+
+          <div class="checkbox-group">
+            <input
+              type="checkbox"
+              id="confirm-accuracy"
+              name="confirmAccuracy"
+            />
+            <label for="confirm-accuracy"
+              >Saya menyatakan data laporan ini benar dan dapat
+              dihubungi.</label
+            >
+          </div>
+          <small class="error-msg" id="error-confirm-accuracy"></small>
+
           <div class="form-actions">
             <button type="submit" id="submit-btn" class="btn btn-primary">
               Simpan Laporan
@@ -136,7 +171,7 @@
       <section class="card list-section">
         <div class="list-header">
           <div>
-            <h2>Daftar Barang Hilang & Temuan</h2>
+            <h2>Daftar Barang Hilang &amp; Temuan</h2>
             <p class="stats-text">
               Total Laporan: <strong id="total-reports">0</strong> | Belum
               Kembali: <strong id="unclaimed-count">0</strong> | Total Unit:
@@ -148,8 +183,8 @@
             <input
               type="text"
               id="search-keyword"
-              placeholder="Cari barang atau lokasi..."
-              aria-label="Cari barang atau lokasi"
+              placeholder="Cari barang, lokasi, atau kontak..."
+              aria-label="Cari barang, lokasi, atau kontak"
             />
             <select
               id="filter-type"
@@ -167,12 +202,12 @@
             <thead>
               <tr>
                 <th>No</th>
-                <th>Barang & Kategori</th>
+                <th>Barang &amp; Kategori</th>
                 <th>Jenis</th>
-                <th>Lokasi</th>
+                <th>Lokasi &amp; Tanggal</th>
                 <th>Unit</th>
                 <th>Status</th>
-                <th>Kontak PIC</th>
+                <th>Kontak</th>
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -186,6 +221,6 @@
       </section>
     </main>
 
-    <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./src/app.js"></script>
   </body>
 </html>
